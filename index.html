@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ইউনিয়ন পরিষদ হোল্ডিং ট্যাক্স ব্যবস্থাপনা</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-50: #f0fdf4;
+  --green-100: #dcfce7;
+  --green-200: #bbf7d0;
+  --green-300: #86efac;
+  --green-400: #4ade80;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --green-800: #166534;
+  --green-900: #14532d;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans Bengali', sans-serif; background: var(--slate-50); color: var(--slate-800); }
+h1,h2,h3,h4 { font-family: 'Noto Serif Bengali', serif; }
+.serif { font-family: 'Noto Serif Bengali', serif; }
+.app { min-height: 100vh; }
+/* Nav */
+.navbar { background: var(--green-700); color: white; padding: 0 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 100; }
+.nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.nav-brand { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
+.nav-logo { width: 42px; height: 42px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.nav-logo img { width: 34px; height: 34px; }
+.nav-logo-text { color: var(--green-700); font-weight: 900; font-size: 1.1rem; }
+.nav-links { display: flex; gap: 4px; align-items: center; }
+.nav-link { color: rgba(255,255,255,0.85); padding: 8px 14px; border-radius: 6px; cursor: pointer; transition: all 0.2s; font-size: 0.92rem; border: none; background: none; font-family: inherit; }
+.nav-link:hover { background: rgba(255,255,255,0.15); color: white; }
+.nav-link.active { background: rgba(255,255,255,0.2); color: white; }
+.nav-link.btn-admin { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); }
+/* Hamburger */
+.hamburger { display: none; background: none; border: none; color: white; cursor: pointer; padding: 8px; border-radius: 6px; }
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--green-800); flex-direction: column; padding: 1rem; gap: 4px; }
+  .nav-links.open { display: flex; }
+  .nav-link { width: 100%; text-align: left; }
+}
+/* Hero */
+.hero { background: linear-gradient(135deg, var(--green-800) 0%, var(--green-600) 50%, var(--green-700) 100%); color: white; padding: 5rem 1rem 4rem; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+.hero-content { position: relative; max-width: 800px; margin: 0 auto; }
+.hero-badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); padding: 6px 18px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 1.5rem; }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1rem; line-height: 1.3; }
+.hero p { font-size: 1.05rem; opacity: 0.9; margin-bottom: 2rem; line-height: 1.7; }
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn { padding: 12px 28px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; font-family: 'Noto Sans Bengali', sans-serif; }
+.btn-primary { background: white; color: var(--green-700); }
+.btn-primary:hover { background: var(--green-50); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.6); }
+.btn-outline:hover { background: rgba(255,255,255,0.1); }
+.btn-green { background: var(--green-600); color: white; }
+.btn-green:hover { background: var(--green-700); }
+.btn-red { background: #dc2626; color: white; }
+.btn-red:hover { background: #b91c1c; }
+.btn-sm { padding: 6px 16px; font-size: 0.85rem; }
+.btn-xs { padding: 4px 10px; font-size: 0.78rem; }
+/* Stats */
+.stats-bar { background: white; border-bottom: 1px solid var(--slate-200); }
+.stats-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat-item { padding: 1.5rem 1rem; text-align: center; border-right: 1px solid var(--slate-200); }
+.stat-item:last-child { border-right: none; }
+.stat-num { font-size: 1.8rem; font-weight: 700; color: var(--green-700); font-family: 'Noto Serif Bengali', serif; }
+.stat-label { font-size: 0.82rem; color: var(--slate-500); margin-top: 2px; }
+@media (max-width: 600px) { .stats-inner { grid-template-columns: repeat(2, 1fr); } .stat-item:nth-child(2) { border-right: none; } }
+/* Cards */
+.section { padding: 3rem 1rem; }
+.container { max-width: 1200px; margin: 0 auto; }
+.section-title { text-align: center; margin-bottom: 2.5rem; }
+.section-title h2 { font-size: 1.8rem; color: var(--slate-800); margin-bottom: 0.5rem; }
+.section-title p { color: var(--slate-500); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.card { background: white; border-radius: 12px; padding: 1.8rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--slate-100); transition: all 0.2s; cursor: pointer; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); border-color: var(--green-200); }
+.card-icon { width: 52px; height: 52px; background: var(--green-50); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: var(--green-700); font-size: 1.5rem; }
+.card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--slate-800); }
+.card p { font-size: 0.88rem; color: var(--slate-500); line-height: 1.6; }
+/* Form */
+.form-page { max-width: 760px; margin: 0 auto; padding: 2rem 1rem; }
+.form-card { background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; }
+.form-header { background: linear-gradient(135deg, var(--green-700), var(--green-600)); color: white; padding: 2rem; text-align: center; }
+.form-header h2 { font-size: 1.5rem; margin-bottom: 0.3rem; }
+.form-header p { opacity: 0.85; font-size: 0.9rem; }
+.form-body { padding: 2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+.form-group { margin-bottom: 1.2rem; }
+.form-label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--slate-700); margin-bottom: 6px; }
+.form-label span { color: #dc2626; }
+.form-input, .form-select { width: 100%; padding: 10px 14px; border: 1.5px solid var(--slate-200); border-radius: 8px; font-size: 0.92rem; font-family: 'Noto Sans Bengali', sans-serif; color: var(--slate-800); background: white; transition: border-color 0.2s; outline: none; }
+.form-input:focus, .form-select:focus { border-color: var(--green-500); box-shadow: 0 0 0 3px rgba(34,197,94,0.1); }
+.form-input::placeholder { color: var(--slate-400); }
+.datetime-bar { background: var(--green-50); border: 1px solid var(--green-200); border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--green-800); margin-bottom: 1.5rem; }
+/* Table */
+.table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--slate-200); }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th { background: var(--green-700); color: white; padding: 12px 14px; text-align: left; font-weight: 600; white-space: nowrap; }
+td { padding: 11px 14px; border-bottom: 1px solid var(--slate-100); color: var(--slate-700); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--green-50); }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; }
+.badge-pending { background: #fef3c7; color: #92400e; }
+.badge-approved { background: var(--green-100); color: var(--green-800); }
+.badge-rejected { background: #fee2e2; color: #991b1b; }
+/* Admin */
+.admin-layout { display: flex; min-height: calc(100vh - 64px); }
+.sidebar { width: 240px; background: var(--slate-800); color: white; flex-shrink: 0; }
+.sidebar-header { padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.sidebar-header h3 { font-size: 0.95rem; opacity: 0.7; }
+.sidebar-header p { font-size: 1rem; font-weight: 600; margin-top: 2px; }
+.sidebar-nav { padding: 1rem 0; }
+.sidebar-link { display: flex; align-items: center; gap: 10px; padding: 11px 1.5rem; cursor: pointer; transition: all 0.2s; font-size: 0.9rem; color: rgba(255,255,255,0.75); border: none; background: none; width: 100%; text-align: left; font-family: inherit; }
+.sidebar-link:hover { background: rgba(255,255,255,0.08); color: white; }
+.sidebar-link.active { background: var(--green-700); color: white; }
+.sidebar-link svg { opacity: 0.8; }
+.main-content { flex: 1; padding: 2rem; overflow-x: hidden; }
+@media (max-width: 768px) { .admin-layout { flex-direction: column; } .sidebar { width: 100%; } .sidebar-nav { display: flex; overflow-x: auto; padding: 0.5rem; } .sidebar-link { white-space: nowrap; flex-shrink: 0; border-radius: 6px; } }
+/* Dashboard cards */
+.dash-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.dash-card { background: white; border-radius: 10px; padding: 1.3rem; border: 1px solid var(--slate-200); }
+.dash-card-num { font-size: 2rem; font-weight: 700; color: var(--green-700); font-family: 'Noto Serif Bengali', serif; }
+.dash-card-label { font-size: 0.82rem; color: var(--slate-500); margin-top: 4px; }
+.dash-card-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+/* Login */
+.login-page { min-height: calc(100vh - 64px); display: flex; align-items: center; justify-content: center; padding: 2rem; background: linear-gradient(135deg, var(--green-50), white); }
+.login-card { background: white; border-radius: 16px; padding: 3rem 2.5rem; max-width: 420px; width: 100%; box-shadow: 0 8px 40px rgba(0,0,0,0.1); text-align: center; }
+.login-icon { width: 80px; height: 80px; background: var(--green-700); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: white; font-size: 2rem; }
+.google-btn { width: 100%; padding: 14px; border: 2px solid var(--slate-200); border-radius: 10px; background: white; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 1rem; font-family: 'Noto Sans Bengali', sans-serif; color: var(--slate-700); transition: all 0.2s; margin-top: 1.5rem; }
+.google-btn:hover { border-color: var(--green-400); background: var(--green-50); }
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal { background: white; border-radius: 16px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+.modal-header { padding: 1.5rem 2rem; border-bottom: 1px solid var(--slate-200); display: flex; align-items: center; justify-content: space-between; }
+.modal-body { padding: 1.5rem 2rem; }
+.modal-footer { padding: 1.5rem 2rem; border-top: 1px solid var(--slate-200); display: flex; gap: 10px; justify-content: flex-end; }
+/* Receipt */
+.receipt { background: white; width: 100%; max-width: 700px; margin: 0 auto; font-family: 'Noto Sans Bengali', sans-serif; }
+.receipt-header { background: var(--green-700); color: white; padding: 1.5rem; text-align: center; }
+.receipt-header h2 { font-family: 'Noto Serif Bengali', serif; font-size: 1.4rem; }
+.receipt-header p { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+.receipt-body { padding: 1.5rem; }
+.receipt-title { text-align: center; font-size: 1.1rem; font-weight: 700; color: var(--green-700); border: 2px solid var(--green-200); padding: 8px; border-radius: 6px; margin-bottom: 1rem; }
+.receipt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+.receipt-item { font-size: 0.88rem; padding: 6px 0; border-bottom: 1px dashed var(--slate-200); }
+.receipt-item strong { color: var(--slate-600); display: block; font-size: 0.78rem; }
+.receipt-footer { border-top: 2px solid var(--green-200); padding-top: 1rem; display: flex; justify-content: space-between; align-items: flex-end; }
+/* Toast */
+.toast-container { position: fixed; top: 80px; right: 1rem; z-index: 999; display: flex; flex-direction: column; gap: 8px; }
+.toast { padding: 12px 18px; border-radius: 8px; font-size: 0.9rem; color: white; box-shadow: 0 4px 12px rgba(0,0,0,0.2); animation: slideIn 0.3s ease; max-width: 320px; }
+.toast-success { background: var(--green-600); }
+.toast-error { background: #dc2626; }
+.toast-info { background: #2563eb; }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+/* Misc */
+.page-header { padding: 2rem 1rem 1rem; max-width: 1200px; margin: 0 auto; }
+.page-header h2 { font-size: 1.6rem; color: var(--slate-800); }
+.page-header p { color: var(--slate-500); margin-top: 4px; }
+.divider { border: none; border-top: 1px solid var(--slate-200); margin: 1.5rem 0; }
+.empty-state { text-align: center; padding: 4rem 1rem; color: var(--slate-400); }
+.empty-state svg { margin-bottom: 1rem; opacity: 0.4; }
+.empty-state p { font-size: 0.95rem; }
+.search-bar { display: flex; gap: 10px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.search-input { flex: 1; min-width: 200px; padding: 9px 14px; border: 1.5px solid var(--slate-200); border-radius: 8px; font-family: inherit; font-size: 0.9rem; outline: none; }
+.search-input:focus { border-color: var(--green-400); }
+.tab-bar { display: flex; gap: 4px; border-bottom: 2px solid var(--slate-200); margin-bottom: 1.5rem; overflow-x: auto; }
+.tab { padding: 10px 18px; border: none; background: none; cursor: pointer; font-family: inherit; font-size: 0.9rem; color: var(--slate-500); border-bottom: 2px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: all 0.2s; }
+.tab.active { color: var(--green-700); border-bottom-color: var(--green-700); font-weight: 600; }
+.tab:hover { color: var(--green-600); }
+.actions { display: flex; gap: 6px; }
+.icon-btn { padding: 6px; border: none; background: none; cursor: pointer; border-radius: 6px; transition: all 0.2s; display: inline-flex; align-items: center; }
+.icon-btn:hover { background: var(--slate-100); }
+.icon-btn.green { color: var(--green-600); }
+.icon-btn.red { color: #dc2626; }
+.icon-btn.blue { color: #2563eb; }
+.icon-btn.purple { color: #7c3aed; }
+footer { background: var(--slate-800); color: rgba(255,255,255,0.7); text-align: center; padding: 2rem 1rem; font-size: 0.85rem; }
+footer strong { color: white; }
+.verify-result { background: var(--green-50); border: 2px solid var(--green-200); border-radius: 10px; padding: 1.5rem; }
+.alert { padding: 12px 16px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 1rem; }
+.alert-info { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+.alert-success { background: var(--green-50); color: var(--green-800); border: 1px solid var(--green-200); }
+.alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.spinner { width: 40px; height: 40px; border: 3px solid var(--green-200); border-top-color: var(--green-600); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .receipt { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback } = React;
+
+// ═══════════════════════════════════════════
+// BENGALI UTILITIES
+// ═══════════════════════════════════════════
+const toBengaliNum = (num) => {
+  const bn = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  return String(num).replace(/[0-9]/g, d => bn[parseInt(d)]);
+};
+
+const bengaliMonths = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const bengaliDays = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+
+const formatDateBengali = (date) => {
+  const d = date ? new Date(date) : new Date();
+  return `${toBengaliNum(d.getDate())} ${bengaliMonths[d.getMonth()]} ${toBengaliNum(d.getFullYear())}`;
+};
+
+const formatTimeBengali = (date) => {
+  const d = date ? new Date(date) : new Date();
+  let h = d.getHours(), m = d.getMinutes();
+  const ampm = h >= 12 ? 'বিকাল' : 'সকাল';
+  if(h > 12) h -= 12;
+  if(h === 0) h = 12;
+  return `${ampm} ${toBengaliNum(h)}:${toBengaliNum(String(m).padStart(2,'0'))}`;
+};
+
+const generateId = () => 'HP-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substr(2,4).toUpperCase();
+
+// ═══════════════════════════════════════════
+// MOCK DATA STORE (simulates Firestore)
+// ═══════════════════════════════════════════
+const DISTRICTS = ['ঢাকা','চট্টগ্রাম','সিলেট','রাজশাহী','খুলনা','বরিশাল','ময়মনসিংহ','রংপুর'];
+const UPAZILAS = {
+  'ঢাকা': ['সাভার','ধামরাই','কেরানীগঞ্জ','নবাবগঞ্জ'],
+  'চট্টগ্রাম': ['হাটহাজারী','রাউজান','পটিয়া','বোয়ালখালী'],
+  'সিলেট': ['কোম্পানীগঞ্জ','গোয়াইনঘাট','জৈন্তাপুর','কানাইঘাট'],
+  'রাজশাহী': ['পুঠিয়া','দুর্গাপুর','বাগমারা','চারঘাট'],
+  'খুলনা': ['ডুমুরিয়া','বটিয়াঘাটা','দাকোপ','পাইকগাছা'],
+  'বরিশাল': ['বাকেরগঞ্জ','উজিরপুর','আগৈলঝাড়া','গৌরনদী'],
+  'ময়মনসিংহ': ['ভালুকা','ত্রিশাল','মুক্তাগাছা','ফুলবাড়িয়া'],
+  'রংপুর': ['পীরগাছা','কাউনিয়া','গঙ্গাচড়া','মিঠাপুকুর'],
+};
+const UNIONS = ['রোহিতপুর ইনিয়ন','শাক্তা ইউনিয়ন','বাস্তা ইউনিয়ন','জিনজিরা ইউনিয়ন'];
+
+const initialCitizens = [
+  { id: 'HP-ABC123-XY12', name: 'মোঃ রফিকুল ইসলাম', fatherName: 'মোঃ আব্দুল করিম', mobile: '০১৭১২৩৪৫৬৭৮', village: 'মুগারচর', ward: '৬', holdingNo: 'H-০০১', district: 'ঢাকা', upazila: 'কেরানীগঞ্জ', union: 'রোহিতপুর ইউনিয়ন', taxAmount: '৫০০', status: 'approved', createdAt: new Date('2025-01-15').toISOString() },
+  { id: 'HP-DEF456-AB34', name: 'মোসাম্মৎ সুফিয়া বেগম', fatherName: 'মোঃ জহুরুল হক', mobile: '০১৮১১২২৩৩৪৪', village: 'পশ্চিম মুগারচর', ward: '৫', holdingNo: 'H-০০২', district: 'ঢাকা', upazila: 'কেরানীগঞ্জ', union: 'রোহিতপুর ইউনিয়ন', taxAmount: '৭৫০', status: 'approved', createdAt: new Date('2025-02-10').toISOString() },
+  { id: 'HP-GHI789-CD56', name: 'মোঃ কামাল হোসেন', fatherName: 'মোঃ সালেহ আহমদ', mobile: '০১৯১২৩৪৫৬৭৮', village: 'রামেরকান্দ', ward: '২', holdingNo: 'H-০০৩', district: 'ঢাকা', upazila: 'কেরানীগঞ্জ', union: 'শাক্তা ইউনিয়ন', taxAmount: '৬০০', status: 'pending', createdAt: new Date('2025-03-05').toISOString() },
+  { id: 'HP-JKL012-EF78', name: 'মোঃ আলমগীর হোসেন', fatherName: 'মোঃ ফজলুর রহমান', mobile: '০১৬১২৩৪৫৬৭৮', village: 'উত্তর পাড়া', ward: '৭', holdingNo: 'H-০০৪', district: 'চট্টগ্রাম', upazila: 'হাটহাজারী', union: 'বিরুলিয়া ইউনিয়ন', taxAmount: '৪৫০', status: 'pending', createdAt: new Date('2025-03-20').toISOString() },
+];
+
+const initialTaxRecords = [
+  { id: 'TR-001', citizenId: 'HP-ABC123-XY12', citizenName: 'মোঃ রফিকুল ইসলাম', holdingNo: 'H-০০১', amount: '৫০০', year: '২০২৪-২০২৫', paidDate: new Date('2025-01-15').toISOString(), receiptNo: 'REC-0001' },
+  { id: 'TR-002', citizenId: 'HP-DEF456-AB34', citizenName: 'মোসাম্মৎ সুফিয়া বেগম', holdingNo: 'H-০০২', amount: '৭৫০', year: '২০২৪-২০২৫', paidDate: new Date('2025-02-10').toISOString(), receiptNo: 'REC-0002' },
+];
+
+const ADMINS = ['admin@up.gov.bd', 'super@up.gov.bd'];
+
+// ═══════════════════════════════════════════
+// SIMPLE STATE MANAGEMENT
+// ═══════════════════════════════════════════
+const useStore = () => {
+  const [citizens, setCitizens] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('up_citizens') || '') || initialCitizens; } catch { return initialCitizens; }
+  });
+  const [taxRecords, setTaxRecords] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('up_tax') || '') || initialTaxRecords; } catch { return initialTaxRecords; }
+  });
+  const [districts, setDistricts] = useState(DISTRICTS);
+  const [admins, setAdmins] = useState(ADMINS);
+
+  const saveCitizens = (data) => { setCitizens(data); localStorage.setItem('up_citizens', JSON.stringify(data)); };
+  const saveTaxRecords = (data) => { setTaxRecords(data); localStorage.setItem('up_tax', JSON.stringify(data)); };
+
+  const addCitizen = (c) => { const updated = [...citizens, {...c, id: generateId(), createdAt: new Date().toISOString(), status:'pending'}]; saveCitizens(updated); return updated[updated.length-1]; };
+  const updateCitizen = (id, updates) => saveCitizens(citizens.map(c => c.id === id ? {...c, ...updates} : c));
+  const deleteCitizen = (id) => saveCitizens(citizens.filter(c => c.id !== id));
+  const approveCitizen = (id) => updateCitizen(id, {status:'approved'});
+  const rejectCitizen = (id) => updateCitizen(id, {status:'rejected'});
+
+  const addTaxRecord = (r) => {
+    const rec = {...r, id: 'TR-'+ Date.now(), receiptNo: 'REC-' + String(taxRecords.length+1).padStart(4,'0'), paidDate: new Date().toISOString()};
+    const updated = [...taxRecords, rec];
+    saveTaxRecords(updated);
+    return rec;
+  };
+  const deleteTaxRecord = (id) => saveTaxRecords(taxRecords.filter(r => r.id !== id));
+  const addAdmin = (email) => setAdmins(prev => [...prev, email]);
+  const removeAdmin = (email) => setAdmins(prev => prev.filter(a => a !== email));
+
+  return { citizens, taxRecords, districts, admins, addCitizen, updateCitizen, deleteCitizen, approveCitizen, rejectCitizen, addTaxRecord, deleteTaxRecord, addAdmin, removeAdmin, setDistricts };
+};
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+const ToastContext = React.createContext(null);
+const ToastProvider = ({ children }) => {
+  const [toasts, setToasts] = useState([]);
+  const show = useCallback((msg, type='success') => {
+    const id = Date.now();
+    setToasts(p => [...p, {id, msg, type}]);
+    setTimeout(() => setToasts(p => p.filter(t => t.id !== id)), 3500);
+  }, []);
+  return (
+    <ToastContext.Provider value={show}>
+      {children}
+      <div className="toast-container no-print">
+        {toasts.map(t => <div key={t.id} className={`toast toast-${t.type}`}>{t.msg}</div>)}
+      </div>
+    </ToastContext.Provider>
+  );
+};
+const useToast = () => React.useContext(ToastContext);
+
+// ═══════════════════════════════════════════
+// ICONS (SVG inline)
+// ═══════════════════════════════════════════
+const Icon = ({ name, size=18, className='' }) => {
+  const icons = {
+    home: <><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></>,
+    file: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></>,
+    check: <><polyline points="20,6 9,17 4,12"/></>,
+    x: <><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></>,
+    search: <><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></>,
+    user: <><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></>,
+    users: <><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>,
+    list: <><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></>,
+    dollar: <><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></>,
+    settings: <><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></>,
+    edit: <><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></>,
+    trash: <><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></>,
+    print: <><polyline points="6,9 6,2 18,2 18,9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></>,
+    plus: <><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></>,
+    logout: <><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></>,
+    clock: <><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></>,
+    map: <><polygon points="1,6 1,22 8,18 16,22 23,18 23,2 16,6 8,2 1,6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></>,
+    shield: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></>,
+    qr: <><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/><rect x="14" y="18" width="3" height="3"/><rect x="18" y="14" width="3" height="3"/></>,
+    menu: <><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></>,
+    info: <><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></>,
+    building: <><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></>,
+    key: <><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></>,
+    award: <><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></>,
+  };
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      {icons[name]}
+    </svg>
+  );
+};
+
+// ═══════════════════════════════════════════
+// QR CODE COMPONENT
+// ═══════════════════════════════════════════
+const QRCode = ({ value, size=120 }) => {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (ref.current && window.QRCode) {
+      ref.current.innerHTML = '';
+      new window.QRCode(ref.current, { text: value, width: size, height: size, colorDark: '#15803d', colorLight: '#ffffff' });
+    }
+  }, [value, size]);
+  return <div ref={ref} style={{display:'inline-block'}} />;
+};
+
+// ═══════════════════════════════════════════
+// NAVBAR
+// ═══════════════════════════════════════════
+const Navbar = ({ page, setPage, isAdmin, onLogout }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <nav className="navbar no-print">
+      <div className="nav-inner">
+        <div className="nav-brand" onClick={() => setPage('home')}>
+          <div className="nav-logo"><span className="nav-logo-text">ইউপি</span></div>
+          <div>
+            <div style={{fontSize:'0.78rem',opacity:0.8,lineHeight:1}}>গণপ্রজাতন্ত্রী বাংলাদেশ</div>
+            <div>রোহিতপুর ইউনিয়ন পরিষদ</div>
+          </div>
+        </div>
+        <button className="hamburger" onClick={() => setOpen(!open)}>
+          <Icon name="menu" size={22} />
+        </button>
+        <div className={`nav-links ${open ? 'open' : ''}`}>
+          <button className={`nav-link ${page==='home'?'active':''}`} onClick={()=>{setPage('home');setOpen(false);}}>🏠 হোম</button>
+          <button className={`nav-link ${page==='form'?'active':''}`} onClick={()=>{setPage('form');setOpen(false);}}>📝 নিবন্ধন</button>
+          <button className={`nav-link ${page==='verify'?'active':''}`} onClick={()=>{setPage('verify');setOpen(false);}}>🔍 যাচাই</button>
+          {isAdmin ? (
+            <>
+              <button className={`nav-link btn-admin ${page==='admin'?'active':''}`} onClick={()=>{setPage('admin');setOpen(false);}}>⚙️ ড্যাশবোর্ড</button>
+              <button className="nav-link" onClick={onLogout} style={{color:'#fca5a5'}}>🚪 লগআউট</button>
+            </>
+          ) : (
+            <button className="nav-link btn-admin" onClick={()=>{setPage('login');setOpen(false);}}>🔐 অ্যাডমিন</button>
+          )}
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+// ═══════════════════════════════════════════
+// HOME PAGE
+// ═══════════════════════════════════════════
+const HomePage = ({ setPage, citizens, taxRecords }) => {
+  const approved = citizens.filter(c => c.status === 'approved').length;
+  const pending = citizens.filter(c => c.status === 'pending').length;
+  const totalTax = taxRecords.reduce((a,r) => a + parseInt(r.amount.replace(/[^\d]/g,'') || 0), 0);
+
+  return (
+    <div>
+      <div className="hero">
+        <div className="hero-content">
+          <div className="hero-badge">🇧🇩 গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</div>
+          <h1>রোহিতপুর ইউনিয়ন পরিষদ<br/>হোল্ডিং ট্যাক্স ব্যবস্থাপনা</h1>
+          <p>ডিজিটাল বাংলাদেশ গড়ার লক্ষ্যে আমরা আপনার হোল্ডিং ট্যাক্স সংক্রান্ত সকল সেবা অনলাইনে প্রদান করছি। দ্রুত, সহজ এবং স্বচ্ছ পদ্ধতিতে আপনার ট্যাক্স পরিশোধ করুন।</p>
+          <div className="hero-btns">
+            <button className="btn btn-primary" onClick={() => setPage('form')}>📝 নিবন্ধন করুন</button>
+            <button className="btn btn-outline" onClick={() => setPage('verify')}>🔍 রেকর্ড যাচাই করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <div className="stats-bar">
+        <div className="stats-inner">
+          <div className="stat-item">
+            <div className="stat-num">{toBengaliNum(approved)}</div>
+            <div className="stat-label">অনুমোদিত হোল্ডিং</div>
+          </div>
+          <div className="stat-item">
+            <div className="stat-num">{toBengaliNum(pending)}</div>
+            <div className="stat-label">অপেক্ষমান আবেদন</div>
+          </div>
+          <div className="stat-item">
+            <div className="stat-num">{toBengaliNum(taxRecords.length)}</div>
+            <div className="stat-label">ট্যাক্স পেমেন্ট</div>
+          </div>
+          <div className="stat-item">
+            <div className="stat-num">৳{toBengaliNum(totalTax)}</div>
+            <div className="stat-label">মোট আদায়</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="section" style={{background:'white'}}>
+        <div className="container">
+          <div className="section-title">
+            <h2>আমাদের সেবাসমূহ</h2>
+            <p>ডিজিটাল পদ্ধতিতে সহজেই আপনার সেবা নিন</p>
+          </div>
+          <div className="cards">
+            {[
+              {icon:'file',title:'হোল্ডিং নিবন্ধন',desc:'নতুন হোল্ডিং ট্যাক্সের জন্য অনলাইনে আবেদন করুন এবং রেজিস্ট্রেশন নম্বর পান।',action:()=>setPage('form')},
+              {icon:'search',title:'রেকর্ড যাচাই',desc:'আপনার ট্যাক্স রেকর্ড যাচাই করুন। QR কোড বা আইডি দিয়ে তথ্য খুঁজুন।',action:()=>setPage('verify')},
+              {icon:'dollar',title:'ট্যাক্স পরিশোধ',desc:'অনুমোদিত হোল্ডিং-এর জন্য সহজে ট্যাক্স পরিশোধ করুন এবং রশিদ পান।',action:()=>setPage('verify')},
+              {icon:'shield',title:'নিরাপদ ও স্বচ্ছ',desc:'সকল তথ্য সরকারি ডেটাবেসে সংরক্ষিত এবং সর্বোচ্চ নিরাপত্তায় সুরক্ষিত।',action:()=>{}},
+            ].map((s,i) => (
+              <div key={i} className="card" onClick={s.action}>
+                <div className="card-icon"><Icon name={s.icon} size={24} /></div>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="section" style={{background:'var(--slate-50)'}}>
+        <div className="container">
+          <div className="section-title">
+            <h2>কিভাবে আবেদন করবেন</h2>
+            <p>মাত্র কয়েকটি সহজ ধাপে আপনার হোল্ডিং নিবন্ধন করুন</p>
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))',gap:'1.5rem'}}>
+            {['ফর্ম পূরণ করুন','তথ্য জমা দিন','অনুমোদনের জন্য অপেক্ষা করুন','ট্যাক্স পরিশোধ করুন ও রশিদ নিন'].map((s,i) => (
+              <div key={i} style={{textAlign:'center',padding:'1.5rem',background:'white',borderRadius:'12px',border:'1px solid var(--slate-100)'}}>
+                <div style={{width:48,height:48,background:'var(--green-700)',color:'white',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',margin:'0 auto 1rem',fontSize:'1.2rem',fontWeight:700,fontFamily:'Noto Serif Bengali'}}>{toBengaliNum(i+1)}</div>
+                <p style={{fontWeight:600,color:'var(--slate-700)'}}>{s}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="section" style={{background:'var(--green-700)',color:'white',textAlign:'center'}}>
+        <div className="container" style={{maxWidth:600}}>
+          <h2 style={{fontSize:'1.8rem',marginBottom:'1rem'}}>এখনই শুরু করুন</h2>
+          <p style={{opacity:0.85,marginBottom:'1.5rem',lineHeight:1.7}}>ডিজিটাল সেবা গ্রহণ করুন এবং আপনার হোল্ডিং ট্যাক্স সহজেই পরিচালনা করুন।</p>
+          <button className="btn btn-primary" onClick={() => setPage('form')}>📝 নিবন্ধন শুরু করুন</button>
+        </div>
+      </div>
+
+      <footer>
+        <strong>রোহিতপুর ইউনিয়ন পরিষদ</strong><br/>
+        কেরানীগঞ্জ উপজেলা, ঢাকা জেলা | ডিজিটাল বাংলাদেশ © {new Date().getFullYear()}
+      </footer>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════
+// CITIZEN FORM
+// ═══════════════════════════════════════════
+const CitizenForm = ({ addCitizen }) => {
+  const toast = useToast();
+  const [now, setNow] = useState(new Date());
+  const [submitted, setSubmitted] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [form, setForm] = useState({ name:'', fatherName:'', mobile:'', village:'', ward:'', holdingNo:'', taxAmount:'', district:'ঢাকা', upazila:'সাভার', union:'রোহিতপুর ইউনিয়ন' });
+
+  useEffect(() => { const t = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(t); }, []);
+
+  const wards = ['১','২','৩','৪','৫','৬','৭','৮','৯'];
+  const upazilas = UPAZILAS[form.district] || [];
+
+  const handleSubmit = async () => {
+    if (!form.name || !form.fatherName || !form.mobile || !form.village || !form.ward || !form.holdingNo) {
+      toast('সকল তারকা (*) চিহ্নিত তথ্য দিন', 'error'); return;
+    }
+    if (!/^০[1-9]\d{9}$/.test(form.mobile) && !/^0[1-9]\d{9}$/.test(form.mobile)) {
+      toast('সঠিক মোবাইল নম্বর দিন', 'error'); return;
+    }
+    setLoading(true);
+    await new Promise(r => setTimeout(r, 800));
+    const citizen = addCitizen(form);
+    setSubmitted(citizen);
+    toast('আবেদন সফলভাবে জমা হয়েছে! অনুমোদনের জন্য অপেক্ষা করুন।', 'success');
+    setLoading(false);
+  };
+
+  if (submitted) return (
+    <div className="form-page">
+      <div className="form-card">
+        <div className="form-header" style={{background:'linear-gradient(135deg,#166534,#15803d)'}}>
+          <div style={{fontSize:'3rem',marginBottom:'0.5rem'}}>✅</div>
+          <h2>আবেদন সফলভাবে জমা হয়েছে</h2>
+          <p>আপনার আবেদন যাচাই-বাছাইয়ের জন্য প্রেরণ করা হয়েছে</p>
+        </div>
+        <div className="form-body">
+          <div className="alert alert-success">
+            <strong>আপনার আইডি নম্বর: {submitted.id}</strong><br/>
+            এই নম্বরটি সংরক্ষণ করুন। এটি দিয়ে আপনার আবেদনের অবস্থা যাচাই করতে পারবেন।
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'0.8rem',marginBottom:'1.5rem'}}>
+            {[['নাম',submitted.name],['পিতার নাম',submitted.fatherName],['মোবাইল',submitted.mobile],['হোল্ডিং নং',submitted.holdingNo],['ওয়ার্ড নং',submitted.ward],['গ্রাম',submitted.village]].map(([l,v]) => (
+              <div key={l} style={{padding:'10px 14px',background:'var(--slate-50)',borderRadius:'8px'}}>
+                <div style={{fontSize:'0.78rem',color:'var(--slate-500)',marginBottom:'2px'}}>{l}</div>
+                <div style={{fontWeight:600,color:'var(--slate-800)'}}>{v}</div>
+              </div>
+            ))}
+          </div>
+          <button className="btn btn-green" style={{width:'100%'}} onClick={() => setSubmitted(null)}>নতুন আবেদন করুন</button>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="form-page">
+      <div className="form-card">
+        <div className="form-header">
+          <div style={{fontSize:'2rem',marginBottom:'0.5rem'}}>📋</div>
+          <h2>হোল্ডিং ট্যাক্স নিবন্ধন ফর্ম</h2>
+          <p>রোহিতপুর ইউনিয়ন পরিষদ, কেরানীগঞ্জ, ঢাকা</p>
+        </div>
+        <div className="form-body">
+          <div className="datetime-bar">
+            <Icon name="clock" size={16} />
+            <span>{bengaliDays[now.getDay()]}, {formatDateBengali(now)} | {formatTimeBengali(now)}</span>
+          </div>
+
+          <div className="form-row">
+            <div className="form-group">
+              <label className="form-label">আবেদনকারীর নাম <span>*</span></label>
+              <input className="form-input" placeholder="পূর্ণ নাম বাংলায় লিখুন" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} />
+            </div>
+            <div className="form-group">
+              <label className="form-label">পিতার নাম <span>*</span></label>
+              <input className="form-input" placeholder="পিতার পূর্ণ নাম লিখুন" value={form.fatherName} onChange={e=>setForm({...form,fatherName:e.target.value})} />
+            </div>
+          </div>
+
+          <div className="form-row">
+            <div className="form-group">
+              <label className="form-label">মোবাইল নম্বর <span>*</span></label>
+              <input className="form-input" placeholder="০১XXXXXXXXX" value={form.mobile} onChange={e=>setForm({...form,mobile:e.target.value})} />
+            </div>
+            <div className="form-group">
+              <label className="form-label">গ্রাম/মহল্লা <span>*</span></label>
+              <input className="form-input" placeholder="গ্রামের নাম লিখুন" value={form.village} onChange={e=>setForm({...form,village:e.target.value})} />
+            </div>
+          </div>
+
+          <div className="form-row">
+            <div className="form-group">
+              <label className="form-label">ওয়ার্ড নম্বর <span>*</span></label>
+              <select className="form-select" value={form.ward} onChange={e=>setForm({...form,ward:e.target.value})}>
+                <option value="">-- ওয়ার্ড নির্বাচন করুন --</option>
+                {wards.map(w => <option key={w} value={w}>ওয়ার্ড নং {w}</option>)}
+              </select>
+            </div>
+            <div className="form-group">
+              <label className="form-label">হোল্ডিং নম্বর <span>*</span></label>
+              <input className="form-input" placeholder="যেমন: H-001" value={form.holdingNo} onChange={e=>setForm({...form,holdingNo:e.target.value})} />
+            </div>
+          </div>
+
+          <div className="form-group">
+            <label className="form-label">জেলা <span>*</span></label>
+            <select className="form-select" value={form.district} onChange={e=>setForm({...form,district:e.target.value,upazila:''})}>
+              {DISTRICTS.map(d => <option key={d} value={d}>{d}</option>)}
+            </select>
+          </div>
+
+          <div className="form-row">
+            <div className="form-group">
+              <label className="form-label">উপজেলা <span>*</span></label>
+              <select className="form-select" value={form.upazila} onChange={e=>setForm({...form,upazila:e.target.value})}>
+                <option value="">-- উপজেলা নির্বাচন করুন --</option>
+                {upazilas.map(u => <option key={u} value={u}>{u}</option>)}
+              </select>
+            </div>
+            <div className="form-group">
+              <label className="form-label">ইউনিয়ন <span>*</span></label>
+              <select className="form-select" value={form.union} onChange={e=>setForm({...form,union:e.target.value})}>
+                {UNIONS.map(u => <option key={u} value={u}>{u}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div className="form-group">
+            <label className="form-label">ট্যাক্সের পরিমাণ (ঐচ্ছিক)</label>
+            <input className="form-input" placeholder="টাকার পরিমাণ লিখুন" value={form.taxAmount} onChange={e=>setForm({...form,taxAmount:e.target.value})} />
+          </div>
+
+          <div className="alert alert-info">
+            <Icon name="info" size={14} style={{display:'inline',marginRight:6}} />
+            আপনার আবেদন জমা দেওয়ার পর ইউনিয়ন পরিষদ কর্তৃপক্ষ যাচাই করে অনুমোদন প্রদান করবেন।
+          </div>
+
+          <button className="btn btn-green" style={{width:'100%',padding:'14px',fontSize:'1rem'}} onClick={handleSubmit} disabled={loading}>
+            {loading ? '⏳ জমা দেওয়া হচ্ছে...' : '📤 আবেদন জমা দিন'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════
+// VERIFY PAGE
+// ═══════════════════════════════════════════
+const VerifyPage = ({ citizens, taxRecords, setPage }) => {
+  const [query, setQuery] = useState('');
+  const [result, setResult] = useState(null);
+  const [notFound, setNotFound] = useState(false);
+
+  const handleSearch = () => {
+    const q = query.trim().toUpperCase();
+    const citizen = citizens.find(c => c.id.toUpperCase() === q || c.holdingNo.toUpperCase() === q || c.mobile === query.trim());
+    if (citizen) { setResult(citizen); setNotFound(false); }
+    else { setResult(null); setNotFound(true); }
+  };
+
+  const citizenTaxRecords = result ? taxRecords.filter(r => r.citizenId === result.id) : [];
+
+  return (
+    <div style={{maxWidth:760,margin:'0 auto',padding:'2rem 1rem'}}>
+      <div style={{textAlign:'center',marginBottom:'2rem'}}>
+        <h2 className="serif" style={{fontSize:'1.8rem',color:'var(--slate-800)',marginBottom:'0.5rem'}}>ট্যাক্স রেকর্ড যাচাই</h2>
+        <p style={{color:'var(--slate-500)'}}>আইডি নম্বর, হোল্ডিং নম্বর বা মোবাইল নম্বর দিয়ে খুঁজুন</p>
+      </div>
+
+      <div style={{background:'white',borderRadius:'12px',padding:'1.5rem',boxShadow:'0 2px 12px rgba(0,0,0,0.06)',marginBottom:'1.5rem'}}>
+        <div style={{display:'flex',gap:'10px'}}>
+          <input className="form-input" style={{flex:1}} placeholder="আইডি নং / হোল্ডিং নং / মোবাইল নম্বর লিখুন..." value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>e.key==='Enter'&&handleSearch()} />
+          <button className="btn btn-green" onClick={handleSearch} style={{whiteSpace:'nowrap'}}>🔍 খুঁজুন</button>
+        </div>
+        <div className="alert alert-info" style={{marginTop:'1rem',marginBottom:0}}>
+          <strong>নমুনা ID:</strong> HP-ABC123-XY12 | <strong>হোল্ডিং:</strong> H-০০১ | <strong>মোবাইল:</strong> ০১৭১২৩৪৫৬৭৮
+        </div>
+      </div>
+
+      {notFound && (
+        <div className="alert alert-error">কোনো রেকর্ড পাওয়া যায়নি। সঠিক তথ্য দিয়ে আবার চেষ্টা করুন।</div>
+      )}
+
+      {result && (
+        <div className="verify-result">
+          <div style={{display:'flex',alignItems:'center',gap:'10px',marginBottom:'1.5rem'}}>
+            <div style={{width:48,height:48,background:'var(--green-100)',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center'}}>
+              <Icon name="user" size={22} style={{color:'var(--green-700)'}} />
+            </div>
+            <div>
+              <h3 style={{color:'var(--slate-800)',fontFamily:'Noto Serif Bengali'}}>{result.name}</h3>
+              <span className={`badge badge-${result.status}`}>{result.status==='approved'?'✅ অনুমোদিত':result.status==='pending'?'⏳ অপেক্ষমান':'❌ প্রত্যাখ্যাত'}</span>
+            </div>
+          </div>
+
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'0.8rem',marginBottom:'1.5rem'}}>
+            {[['আইডি নম্বর',result.id],['হোল্ডিং নম্বর',result.holdingNo],['পিতার নাম',result.fatherName],['মোবাইল',result.mobile],['গ্রাম',result.village],['ওয়ার্ড নং',result.ward],['জেলা',result.district],['উপজেলা',result.upazila],['ইউনিয়ন',result.union],['নিবন্ধন তারিখ',formatDateBengali(result.createdAt)]].map(([l,v]) => (
+              <div key={l} style={{padding:'10px 14px',background:'white',borderRadius:'8px',border:'1px solid var(--green-100)'}}>
+                <div style={{fontSize:'0.75rem',color:'var(--slate-500)'}}>{l}</div>
+                <div style={{fontWeight:600,color:'var(--slate-800)',marginTop:'2px'}}>{v}</div>
+              </div>
+            ))}
+          </div>
+
+          {citizenTaxRecords.length > 0 && (
+            <>
+              <h4 style={{marginBottom:'1rem',color:'var(--green-800)'}}>💰 পেমেন্ট ইতিহাস</h4>
+              <div className="table-wrap">
+                <table>
+                  <thead><tr><th>রশিদ নং</th><th>অর্থবছর</th><th>পরিমাণ</th><th>তারিখ</th></tr></thead>
+                  <tbody>
+                    {citizenTaxRecords.map(r => (
+                      <tr key={r.id}><td>{r.receiptNo}</td><td>{r.year}</td><td>৳{r.amount}</td><td>{formatDateBengali(r.paidDate)}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+
+          <div style={{marginTop:'1.5rem',textAlign:'center'}}>
+            <QRCode value={`UP-TAX:${result.id}:${result.name}`} size={100} />
+            <p style={{fontSize:'0.78rem',color:'var(--slate-500)',marginTop:'6px'}}>QR কোড স্ক্যান করে যাচাই করুন</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════
+// TAX RECEIPT MODAL
+// ═══════════════════════════════════════════
+const TaxReceiptModal = ({ record, citizen, onClose }) => {
+  const handlePrint = () => window.print();
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal" style={{maxWidth:720}} onClick={e=>e.stopPropagation()}>
+        <div className="modal-header no-print">
+          <h3>ট্যাক্স রশিদ</h3>
+          <button className="icon-btn" onClick={onClose}><Icon name="x" size={18} /></button>
+        </div>
+        <div className="modal-body" style={{padding:'1rem'}}>
+          <div className="receipt" id="receipt-print">
+            <div className="receipt-header">
+              <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'1rem',marginBottom:'0.5rem'}}>
+                <div style={{width:60,height:60,background:'rgba(255,255,255,0.2)',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.8rem'}}>🏛️</div>
+                <div>
+                  <h2>গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</h2>
+                  <p>রোহিতপুর ইউনিয়ন পরিষদ, কেরানীগঞ্জ, ঢাকা</p>
+                </div>
+              </div>
+            </div>
+            <div className="receipt-body">
+              <div className="receipt-title">হোল্ডিং ট্যাক্স পরিশোধের রশিদ</div>
+              <div style={{display:'flex',justifyContent:'space-between',fontSize:'0.85rem',marginBottom:'1rem',color:'var(--slate-600)'}}>
+                <span>রশিদ নং: <strong>{record.receiptNo}</strong></span>
+                <span>তারিখ: <strong>{formatDateBengali(record.paidDate)}</strong></span>
+              </div>
+              <div className="receipt-grid">
+                {[['করদাতার নাম',citizen?.name || record.citizenName],['পিতার নাম',citizen?.fatherName || 'N/A'],['মোবাইল নম্বর',citizen?.mobile || 'N/A'],['হোল্ডিং নম্বর',record.holdingNo],['ওয়ার্ড নম্বর',citizen?.ward || 'N/A'],['গ্রাম/মহল্লা',citizen?.village || 'N/A'],['জেলা',citizen?.district || 'N/A'],['উপজেলা',citizen?.upazila || 'N/A'],['ইউনিয়ন',citizen?.union || 'N/A'],['অর্থবছর',record.year]].map(([l,v]) => (
+                  <div key={l} className="receipt-item"><strong>{l}</strong>{v}</div>
+                ))}
+              </div>
+              <div style={{background:'var(--green-700)',color:'white',padding:'14px 20px',borderRadius:'8px',display:'flex',justifyContent:'space-between',alignItems:'center',margin:'1rem 0',fontSize:'1.1rem'}}>
+                <span style={{fontFamily:'Noto Serif Bengali',fontWeight:600}}>মোট পরিশোধিত:</span>
+                <span style={{fontFamily:'Noto Serif Bengali',fontWeight:700,fontSize:'1.4rem'}}>৳ {record.amount} টাকা</span>
+              </div>
+              <div className="receipt-footer">
+                <div style={{fontSize:'0.8rem',color:'var(--slate-500)'}}>
+                  <p>আইডি নং: {record.citizenId}</p>
+                  <p>ডিজিটাল যাচাই কোড দেখুন →</p>
+                </div>
+                <div style={{textAlign:'center'}}>
+                  <QRCode value={`UP-TAX:${record.citizenId}:${record.receiptNo}`} size={80} />
+                  <p style={{fontSize:'0.7rem',color:'var(--slate-400)',marginTop:4}}>স্ক্যান করে যাচাই করুন</p>
+                </div>
+                <div style={{textAlign:'right',fontSize:'0.82rem',color:'var(--slate-600)'}}>
+                  <div style={{borderTop:'2px solid var(--slate-300)',paddingTop:'8px',marginTop:'30px'}}>ইউনিয়ন পরিষদ সচিবের স্বাক্ষর</div>
+                </div>
+              </div>
+              <p style={{textAlign:'center',fontSize:'0.75rem',color:'var(--slate-400)',marginTop:'0.8rem'}}>এই রশিদটি কম্পিউটার জেনারেটেড এবং স্বয়ংক্রিয়ভাবে বৈধ</p>
+            </div>
+          </div>
+        </div>
+        <div className="modal-footer no-print">
+          <button className="btn" style={{background:'var(--slate-100)',color:'var(--slate-700)'}} onClick={onClose}>বন্ধ করুন</button>
+          <button className="btn btn-green" onClick={handlePrint}><Icon name="print" size={16} /> মুদ্রণ করুন</button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════
+// ADD TAX MODAL
+// ═══════════════════════════════════════════
+const AddTaxModal = ({ citizen, onClose, onAdd }) => {
+  const toast = useToast();
+  const [form, setForm] = useState({ amount:'', year:`${new Date().getFullYear()}-${new Date().getFullYear()+1}` });
+  const years = Array.from({length:5},(_,i)=>`${2024+i}-${2025+i}`);
+
+  const handleAdd = () => {
+    if (!form.amount) { toast('পরিমাণ দিন', 'error'); return; }
+    onAdd({ citizenId: citizen.id, citizenName: citizen.name, holdingNo: citizen.holdingNo, amount: form.amount, year: form.year });
+    toast('ট্যাক্স পেমেন্ট যোগ করা হয়েছে', 'success');
+    onClose();
+  };
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal" style={{maxWidth:460}} onClick={e=>e.stopPropagation()}>
+        <div className="modal-header">
+          <h3>নতুন ট্যাক্স পেমেন্ট</h3>
+          <button className="icon-btn" onClick={onClose}><Icon name="x" size={18} /></button>
+        </div>
+        <div className="modal-body">
+          <div style={{background:'var(--green-50)',borderRadius:'8px',padding:'12px 16px',marginBottom:'1.2rem'}}>
+            <strong>{citizen.name}</strong> | হোল্ডিং: {citizen.holdingNo}
+          </div>
+          <div className="form-group">
+            <label className="form-label">অর্থবছর <span>*</span></label>
+            <select className="form-select" value={form.year} onChange={e=>setForm({...form,year:e.target.value})}>
+              {years.map(y=><option key={y} value={y}>{y}</option>)}
+            </select>
+          </div>
+          <div className="form-group">
+            <label className="form-label">পরিমাণ (টাকা) <span>*</span></label>
+            <input className="form-input" placeholder="ট্যাক্সের পরিমাণ লিখুন" value={form.amount} onChange={e=>setForm({...form,amount:e.target.value})} />
+          </div>
+        </div>
+        <div className="modal-footer">
+          <button className="btn" style={{background:'var(--slate-100)',color:'var(--slate-700)'}} onClick={onClose}>বাতিল</button>
+          <button className="btn btn-green" onClick={handleAdd}>✅ সংরক্ষণ করুন</button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════
+// EDIT CITIZEN MODAL
+// ═══════════════════════════════════════════
+const EditCitizenModal = ({ citizen, onClose, onSave }) => {
+  const toast = useToast();
+  const [form, setForm] = useState({...citizen});
+  const handleSave = () => {
+    if (!form.name || !form.mobile) { toast('নাম ও মোবাইল আবশ্যক', 'error'); return; }
+    onSave(form.id, form);
+    toast('তথ্য আপডেট হয়েছে', 'success');
+    onClose();
+  };
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal" onClick={e=>e.stopPropagation()}>
+        <div className="modal-header">
+          <h3>নাগরিক তথ্য সম্পাদনা</h3>
+          <button className="icon-btn" onClick={onClose}><Icon name="x" size={18}/></button>
+        </div>
+        <div className="modal-body">
+          <div className="form-row">
+            {[['name','নাম'],['fatherName','পিতার নাম'],['mobile','মোবাইল'],['village','গ্রাম'],['holdingNo','হোল্ডিং নং'],['taxAmount','ট্যাক্স পরিমাণ']].map(([k,l])=>(
+              <div key={k} className="form-group">
+                <label className="form-label">{l}</label>
+                <input className="form-input" value={form[k]||''} onChange={e=>setForm({...form,[k]:e.target.value})} />
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="modal-footer">
+          <button className="btn" style={{background:'var(--slate-100)',color:'var(--slate-700)'}} onClick={onClose}>বাতিল</button>
+          <button className="btn btn-green" onClick={handleSave}>💾 সংরক্ষণ করুন</button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════
+// ADMIN DASHBOARD
+// ═══════════════════════════════════════════
+const AdminDashboard = ({ store, adminEmail }) => {
+  const toast = useToast();
+  const [tab, setTab] = useState('pending');
+  const [search, setSearch] = useState('');
+  const [modal, setModal] = useState(null); // {type, data}
+
+  const pending = store.citizens.filter(c => c.status === 'pending');
+  const approved = store.citizens.filter(c => c.status === 'approved');
+
+  const filter = (list) => list.filter(c =>
+    !search || c.name?.includes(search) || c.mobile?.includes(search) || c.holdingNo?.includes(search) || c.id?.includes(search)
+  );
+
+  const handleApprove = (id) => { store.approveCitizen(id); toast('আবেদন অনুমোদিত হয়েছে', 'success'); };
+  const handleReject = (id) => { store.rejectCitizen(id); toast('আবেদন প্রত্যাখ্যান করা হয়েছে', 'error'); };
+  const handleDelete = (id) => { if(confirm('মুছে ফেলতে নিশ্চিত?')) { store.deleteCitizen(id); toast('রেকর্ড মুছে ফেলা হয়েছে'); } };
+  const handleDeleteTax = (id) => { if(confirm('পেমেন্ট রেকর্ড মুছবেন?')) { store.deleteTaxRecord(id); toast('রেকর্ড মুছে ফেলা হয়েছে'); } };
+
+  const tabs = [
+    { id: 'pending', label: `⏳ অপেক্ষমান (${toBengaliNum(pending.length)})` },
+    { id: 'holding', label: `📋 হোল্ডিং তালিকা (${toBengaliNum(approved.length)})` },
+    { id: 'tax', label: `💰 ট্যাক্স রেকর্ড (${toBengaliNum(store.taxRecords.length)})` },
+    { id: 'admins', label: '👥 অ্যাডমিন' },
+    { id: 'settings', label: '⚙️ সেটিংস' },
+  ];
+
+  return (
+    <div>
+      {modal?.type === 'receipt' && (
+        <TaxReceiptModal record={modal.data} citizen={store.citizens.find(c=>c.id===modal.data.citizenId)} onClose={()=>setModal(null)} />
+      )}
+      {modal?.type === 'addtax' && (
+        <AddTaxModal citizen={modal.data} onClose={()=>setModal(null)} onAdd={store.addTaxRecord} />
+      )}
+      {modal?.type === 'edit' && (
+        <EditCitizenModal citizen={modal.data} onClose={()=>setModal(null)} onSave={store.updateCitizen} />
+      )}
+
+      <div className="admin-layout no-print">
+        <div className="sidebar">
+          <div className="sidebar-header">
+            <h3>অ্যাডমিন প্যানেল</h3>
+            <p>রোহিতপুর ইউপি</p>
+          </div>
+          <div style={{padding:'1rem',fontSize:'0.8rem',color:'rgba(255,255,255,0.5)',borderBottom:'1px solid rgba(255,255,255,0.1)'}}>
+            <Icon name="user" size={12} style={{display:'inline',marginRight:6}} />{adminEmail}
+          </div>
+          <div className="sidebar-nav">
+            {tabs.map(t => (
+              <button key={t.id} className={`sidebar-link ${tab===t.id?'active':''}`} onClick={()=>setTab(t.id)}>
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="main-content">
+          {/* Summary Cards */}
+          {tab === 'pending' && (
+            <>
+              <div className="dash-cards">
+                {[['⏳',pending.length,'অপেক্ষমান আবেদন'],['✅',approved.length,'অনুমোদিত হোল্ডিং'],['💰',store.taxRecords.length,'পেমেন্ট রেকর্ড'],['👥',store.admins.length,'অ্যাডমিন']].map(([icon,num,label])=>(
+                  <div key={label} className="dash-card">
+                    <div className="dash-card-icon">{icon}</div>
+                    <div className="dash-card-num">{toBengaliNum(num)}</div>
+                    <div className="dash-card-label">{label}</div>
+                  </div>
+                ))}
+              </div>
+              <h3 className="serif" style={{marginBottom:'1rem',color:'var(--slate-700)'}}>⏳ অপেক্ষমান আবেদনসমূহ</h3>
+              {pending.length === 0 ? (
+                <div className="empty-state"><p>কোনো অপেক্ষমান আবেদন নেই</p></div>
+              ) : (
+                <div className="table-wrap">
+                  <table>
+                    <thead><tr><th>আইডি</th><th>নাম</th><th>মোবাইল</th><th>হোল্ডিং</th><th>এলাকা</th><th>তারিখ</th><th>কার্যক্রম</th></tr></thead>
+                    <tbody>
+                      {pending.map(c=>(
+                        <tr key={c.id}>
+                          <td><code style={{fontSize:'0.78rem',color:'var(--green-700)'}}>{c.id}</code></td>
+                          <td><strong>{c.name}</strong><br/><small style={{color:'var(--slate-400)'}}>পিতা: {c.fatherName}</small></td>
+                          <td>{c.mobile}</td>
+                          <td>{c.holdingNo}<br/><small>ওয়ার্ড: {c.ward}</small></td>
+                          <td>{c.village}<br/><small>{c.upazila}</small></td>
+                          <td style={{whiteSpace:'nowrap'}}>{formatDateBengali(c.createdAt)}</td>
+                          <td>
+                            <div className="actions">
+                              <button className="btn btn-green btn-xs" onClick={()=>handleApprove(c.id)}>✅ অনুমোদন</button>
+                              <button className="btn btn-red btn-xs" onClick={()=>handleReject(c.id)}>❌ প্রত্যাখ্যান</button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </>
+          )}
+
+          {tab === 'holding' && (
+            <>
+              <h3 className="serif" style={{marginBottom:'1rem',color:'var(--slate-700)'}}>📋 অনুমোদিত হোল্ডিং তালিকা</h3>
+              <div className="search-bar">
+                <input className="search-input" placeholder="নাম, মোবাইল, হোল্ডিং নং দিয়ে খুঁজুন..." value={search} onChange={e=>setSearch(e.target.value)} />
+              </div>
+              {filter(approved).length === 0 ? (
+                <div className="empty-state"><p>কোনো রেকর্ড পাওয়া যায়নি</p></div>
+              ) : (
+                <div className="table-wrap">
+                  <table>
+                    <thead><tr><th>হোল্ডিং নং</th><th>নাম</th><th>মোবাইল</th><th>এলাকা</th><th>ট্যাক্স</th><th>কার্যক্রম</th></tr></thead>
+                    <tbody>
+                      {filter(approved).map(c=>(
+                        <tr key={c.id}>
+                          <td><strong style={{color:'var(--green-700)'}}>{c.holdingNo}</strong><br/><small style={{color:'var(--slate-400)'}}>{c.id}</small></td>
+                          <td><strong>{c.name}</strong><br/><small>পিতা: {c.fatherName}</small></td>
+                          <td>{c.mobile}</td>
+                          <td>{c.village}, ওয়ার্ড-{c.ward}<br/><small>{c.upazila}</small></td>
+                          <td>{c.taxAmount ? `৳${c.taxAmount}` : '—'}</td>
+                          <td>
+                            <div className="actions">
+                              <button className="icon-btn blue" title="সম্পাদনা" onClick={()=>setModal({type:'edit',data:c})}><Icon name="edit" size={16}/></button>
+                              <button className="icon-btn green" title="ট্যাক্স যোগ করুন" onClick={()=>setModal({type:'addtax',data:c})}><Icon name="plus" size={16}/></button>
+                              <button className="icon-btn red" title="মুছুন" onClick={()=>handleDelete(c.id)}><Icon name="trash" size={16}/></button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </>
+          )}
+
+          {tab === 'tax' && (
+            <>
+              <h3 className="serif" style={{marginBottom:'1rem',color:'var(--slate-700)'}}>💰 ট্যাক্স পেমেন্ট রেকর্ড</h3>
+              <div className="search-bar">
+                <input className="search-input" placeholder="নাম, হোল্ডিং নং দিয়ে খুঁজুন..." value={search} onChange={e=>setSearch(e.target.value)} />
+              </div>
+              {store.taxRecords.length === 0 ? (
+                <div className="empty-state"><p>কোনো পেমেন্ট রেকর্ড নেই</p></div>
+              ) : (
+                <div className="table-wrap">
+                  <table>
+                    <thead><tr><th>রশিদ নং</th><th>নাম</th><th>হোল্ডিং নং</th><th>অর্থবছর</th><th>পরিমাণ</th><th>তারিখ</th><th>কার্যক্রম</th></tr></thead>
+                    <tbody>
+                      {store.taxRecords.filter(r=>!search||r.citizenName?.includes(search)||r.holdingNo?.includes(search)).map(r=>(
+                        <tr key={r.id}>
+                          <td><strong style={{color:'var(--green-700)'}}>{r.receiptNo}</strong></td>
+                          <td>{r.citizenName}</td>
+                          <td>{r.holdingNo}</td>
+                          <td>{r.year}</td>
+                          <td><strong>৳{r.amount}</strong></td>
+                          <td>{formatDateBengali(r.paidDate)}</td>
+                          <td>
+                            <div className="actions">
+                              <button className="icon-btn purple" title="রশিদ প্রিন্ট" onClick={()=>setModal({type:'receipt',data:r})}><Icon name="print" size={16}/></button>
+                              <button className="icon-btn red" title="মুছুন" onClick={()=>handleDeleteTax(r.id)}><Icon name="trash" size={16}/></button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </>
+          )}
+
+          {tab === 'admins' && <AdminsTab store={store} />}
+          {tab === 'settings' && <SettingsTab store={store} />}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════
+// ADMINS TAB
+// ═══════════════════════════════════════════
+const AdminsTab = ({ store }) => {
+  const toast = useToast();
+  const [email, setEmail] = useState('');
+  const addAdmin = () => {
+    if (!email || !email.includes('@')) { toast('সঠিক ইমেইল দিন', 'error'); return; }
+    store.addAdmin(email); setEmail(''); toast('অ্যাডমিন যোগ করা হয়েছে', 'success');
+  };
+  return (
+    <>
+      <h3 className="serif" style={{marginBottom:'1rem',color:'var(--slate-700)'}}>👥 অ্যাডমিন ব্যবস্থাপনা</h3>
+      <div style={{background:'white',borderRadius:'10px',border:'1px solid var(--slate-200)',overflow:'hidden',marginBottom:'1.5rem'}}>
+        <div style={{padding:'1.2rem',borderBottom:'1px solid var(--slate-200)',display:'flex',gap:'10px',flexWrap:'wrap'}}>
+          <input className="form-input" style={{flex:1,minWidth:200}} placeholder="নতুন অ্যাডমিনের ইমেইল লিখুন" value={email} onChange={e=>setEmail(e.target.value)} />
+          <button className="btn btn-green" onClick={addAdmin}><Icon name="plus" size={16}/> যোগ করুন</button>
+        </div>
+        {store.admins.map((a,i) => (
+          <div key={i} style={{padding:'14px 20px',display:'flex',alignItems:'center',justifyContent:'space-between',borderBottom:'1px solid var(--slate-100)'}}>
+            <div style={{display:'flex',alignItems:'center',gap:'10px'}}>
+              <div style={{width:36,height:36,background:'var(--green-100)',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'var(--green-700)',fontWeight:700}}>{a[0].toUpperCase()}</div>
+              <div><div style={{fontWeight:600}}>{a}</div><div style={{fontSize:'0.78rem',color:'var(--slate-400)'}}>অ্যাডমিন</div></div>
+            </div>
+            <button className="icon-btn red" onClick={()=>store.removeAdmin(a)}><Icon name="trash" size={16}/></button>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+};
+
+// ═══════════════════════════════════════════
+// SETTINGS TAB
+// ═══════════════════════════════════════════
+const SettingsTab = ({ store }) => {
+  const toast = useToast();
+  const [newDistrict, setNewDistrict] = useState('');
+  const addDistrict = () => {
+    if(!newDistrict) return;
+    store.setDistricts(p=>[...p,newDistrict]); setNewDistrict(''); toast('জেলা যোগ হয়েছে', 'success');
+  };
+  const removeDistrict = (d) => store.setDistricts(p=>p.filter(x=>x!==d));
+  return (
+    <>
+      <h3 className="serif" style={{marginBottom:'1rem',color:'var(--slate-700)'}}>⚙️ সেটিংস</h3>
+      <div style={{background:'white',borderRadius:'12px',padding:'1.5rem',border:'1px solid var(--slate-200)',marginBottom:'1.5rem'}}>
+        <h4 style={{marginBottom:'1rem',color:'var(--green-700)'}}>🗺️ জেলা তালিকা পরিচালনা</h4>
+        <div style={{display:'flex',gap:'10px',marginBottom:'1rem',flexWrap:'wrap'}}>
+          <input className="form-input" style={{flex:1,minWidth:180}} placeholder="নতুন জেলার নাম লিখুন" value={newDistrict} onChange={e=>setNewDistrict(e.target.value)} />
+          <button className="btn btn-green" onClick={addDistrict}>যোগ করুন</button>
+        </div>
+        <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
+          {store.districts.map(d=>(
+            <div key={d} style={{display:'flex',alignItems:'center',gap:'6px',background:'var(--green-50)',border:'1px solid var(--green-200)',borderRadius:'20px',padding:'4px 12px',fontSize:'0.88rem'}}>
+              <span>{d}</span>
+              <button onClick={()=>removeDistrict(d)} style={{border:'none',background:'none',cursor:'pointer',color:'#dc2626',lineHeight:1,fontSize:'1rem'}}>×</button>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{background:'white',borderRadius:'12px',padding:'1.5rem',border:'1px solid var(--slate-200)'}}>
+        <h4 style={{marginBottom:'1rem',color:'var(--green-700)'}}>ℹ️ সিস্টেম তথ্য</h4>
+        {[['ইউনিয়ন পরিষদ','রোহিতপুর ইউনিয়ন পরিষদ'],['উপজেলা','কেরানীগঞ্জ'],['জেলা','ঢাকা'],['ডেটাবেস','Firebase Firestore + IndexedDB'],['ভার্সন','১.০.০']].map(([l,v])=>(
+          <div key={l} style={{display:'flex',justifyContent:'space-between',padding:'10px 0',borderBottom:'1px solid var(--slate-100)',fontSize:'0.9rem'}}>
+            <span style={{color:'var(--slate-500)'}}>{l}</span>
+            <span style={{fontWeight:600,color:'var(--slate-700)'}}>{v}</span>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+};
+
+// ═══════════════════════════════════════════
+// LOGIN PAGE
+// ═══════════════════════════════════════════
+const LoginPage = ({ onLogin }) => {
+  const [loading, setLoading] = useState(false);
+  const toast = useToast();
+
+  const handleGoogle = async () => {
+    setLoading(true);
+    await new Promise(r => setTimeout(r, 1200));
+    // Simulate Google login - in production this uses Firebase Auth
+    const email = 'admin@up.gov.bd';
+    onLogin({ email, displayName: 'ইউপি অ্যাডমিন', photoURL: null });
+    toast('সফলভাবে লগইন হয়েছে', 'success');
+    setLoading(false);
+  };
+
+  return (
+    <div className="login-page">
+      <div className="login-card">
+        <div className="login-icon">🏛️</div>
+        <h2 className="serif" style={{marginBottom:'0.5rem',color:'var(--slate-800)'}}>অ্যাডমিন লগইন</h2>
+        <p style={{color:'var(--slate-500)',fontSize:'0.9rem',marginBottom:'0.5rem'}}>রোহিতপুর ইউনিয়ন পরিষদ</p>
+        <p style={{color:'var(--slate-400)',fontSize:'0.82rem',lineHeight:1.6}}>শুধুমাত্র অনুমোদিত ইউনিয়ন পরিষদ কর্মকর্তারা প্রবেশ করতে পারবেন।</p>
+
+        <button className="google-btn" onClick={handleGoogle} disabled={loading}>
+          {loading ? (
+            <><div className="spinner" style={{width:24,height:24,border:'2px solid #eee',borderTopColor:'#4285f4'}}></div> লগইন হচ্ছে...</>
+          ) : (
+            <>
+              <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              Google দিয়ে লগইন করুন
+            </>
+          )}
+        </button>
+
+        <div className="alert alert-info" style={{marginTop:'1.5rem',textAlign:'left',fontSize:'0.8rem'}}>
+          <strong>ডেমো মোড:</strong> এই ডেমোতে যেকোনো বোতাম চাপলে সরাসরি অ্যাডমিন প্যানেলে প্রবেশ করবেন। প্রোডাকশনে Firebase Google Auth ব্যবহার হবে।
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════
+// MAIN APP
+// ═══════════════════════════════════════════
+const App = () => {
+  const [page, setPage] = useState('home');
+  const [admin, setAdmin] = useState(null);
+  const store = useStore();
+
+  const handleLogin = (user) => {
+    setAdmin(user);
+    setPage('admin');
+  };
+  const handleLogout = () => {
+    setAdmin(null);
+    setPage('home');
+  };
+
+  return (
+    <ToastProvider>
+      <div className="app">
+        <Navbar page={page} setPage={setPage} isAdmin={!!admin} onLogout={handleLogout} />
+        {page === 'home' && <HomePage setPage={setPage} citizens={store.citizens} taxRecords={store.taxRecords} />}
+        {page === 'form' && <CitizenForm addCitizen={store.addCitizen} />}
+        {page === 'verify' && <VerifyPage citizens={store.citizens} taxRecords={store.taxRecords} setPage={setPage} />}
+        {page === 'login' && <LoginPage onLogin={handleLogin} />}
+        {page === 'admin' && (
+          admin ? <AdminDashboard store={store} adminEmail={admin.email} /> : <LoginPage onLogin={handleLogin} />
+        )}
+      </div>
+    </ToastProvider>
+  );
+};
+
+ReactDOM.render(<App />, document.getElementById('root'));
+</script>
+</body>
+</html>
